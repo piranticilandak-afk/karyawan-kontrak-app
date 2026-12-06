@@ -1,0 +1,7 @@
+﻿__pycache__/
+*.pyc
+karyawan.db
+*.db
+*.sqlite3
+*.json
+.env

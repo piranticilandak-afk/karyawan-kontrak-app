@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit Karyawan Kontrak</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; background: #f5f7fa; color: #222; }
+    .container { max-width: 1000px; margin: auto; background: #fff; padding: 24px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    label { display: block; font-weight: bold; margin-bottom: 6px; font-size: 14px; }
+    input[type="text"], input[type="date"], input[type="file"] { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+    button { background: #1d4ed8; color: #fff; border: none; padding: 10px 18px; border-radius: 5px; cursor: pointer; font-size: 14px; }
+    .btn-link { margin-left: 12px; color: #4b5563; text-decoration: none; }
+    .flash { padding: 10px 14px; border-radius: 5px; margin-bottom: 16px; }
+    .flash.error { background: #fee2e2; color: #991b1b; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Edit Data Karyawan</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" enctype="multipart/form-data">
+      <div class="grid">
+        <div>
+          <label for="nama">Nama Lengkap *</label>
+          <input type="text" id="nama" name="nama" value="{{ data.nama }}" required />
+        </div>
+        <div>
+          <label for="nik">NIK</label>
+          <input type="text" id="nik" name="nik" value="{{ data.nik or '' }}" />
+        </div>
+        <div>
+          <label for="posisi">Posisi</label>
+          <input type="text" id="posisi" name="posisi" value="{{ data.posisi or '' }}" />
+        </div>
+        <div>
+          <label for="unit">Unit</label>
+          <input type="text" id="unit" name="unit" value="{{ data.unit or '' }}" />
+        </div>
+        <div>
+          <label for="mulai_kontrak">Mulai Kontrak</label>
+          <input type="date" id="mulai_kontrak" name="mulai_kontrak" value="{{ data.mulai_kontrak or '' }}" />
+        </div>
+        <div>
+          <label for="akhir_kontrak">Akhir Kontrak *</label>
+          <input type="date" id="akhir_kontrak" name="akhir_kontrak" value="{{ data.akhir_kontrak }}" required />
+        </div>
+      </div>
+
+      <div class="grid">
+        {% for field_key, label in doc_fields %}
+          {% set existing_url = data[field_key ~ '_url'] %}
+          <div>
+            <label for="{{ field_key }}">{{ label }} (Ganti / Unggah Baru)</label>
+            {% if existing_url %}
+              <div style="margin-bottom: 6px; font-size: 12px;">
+                <a href="{{ existing_url }}" target="_blank">Lihat dokumen saat ini</a>
+              </div>
+            {% endif %}
+            <input type="file" id="{{ field_key }}" name="{{ field_key }}" />
+          </div>
+        {% endfor %}
+      </div>
+
+      <button type="submit">Simpan Perubahan</button>
+      <a class="btn-link" href="{{ url_for('index') }}">Kembali</a>
+    </form>
+  </div>
+</body>
+</html>
